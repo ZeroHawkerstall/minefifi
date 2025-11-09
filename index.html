@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MineFiFi</title>
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <script type="module" crossorigin src="/assets/index-m4dO7yFK.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-eUfgpc0L.css">
+</head>
+<body>
+  <main class="app">
+    <h1>⛏️ MineFiFi</h1>
+    <div id="saveStatus" class="save-status" aria-live="polite">💾 Saved</div>
+
+    <div class="stage">
+      <strong>Current Token:</strong>
+      <select id="tokenSelect"></select>
+      <span class="sep">•</span>
+      <strong>Unlocked:</strong>
+      <span id="unlockedCount">1</span>/<span id="totalTokens">7</span>
+    </div>
+
+    <div class="stats">
+      <div><strong>Coins (this token):</strong> <span id="coins">0</span></div>
+      <div><strong>Auto-rate:</strong> <span id="rate">0</span>/sec</div>
+      <div><strong>Global Multiplier:</strong> <span id="mult">1.0×</span></div>
+    </div>
+
+  <div class="quota">
+  <div class="quota-label">
+    <strong>Mint quota:</strong>
+    <span id="quotaUsed">0</span>/<span id="quotaCap">50</span>
+    (next in <span id="quotaCountdown">06:00</span>)
+  </div>
+  <div class="bar"><div id="quotaBar"></div></div>
+
+  <!-- NEW visual progress indicator -->
+  <div class="quota-visual">
+    <svg width="80" height="80" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="40" stroke="#222" stroke-width="12" fill="none"/>
+      <circle id="quotaRing" cx="50" cy="50" r="40" stroke="#FFD700" stroke-width="12"
+        fill="none" stroke-linecap="round" transform="rotate(-90 50 50)"/>
+    </svg>
+    <div class="quota-coin">🪙</div>
+  </div>
+</div>
+
+    <button id="mineBtn">Mine +1</button>
+
+    <section class="shop">
+      <h2>Upgrades</h2>
+      <button id="buyMinerBtn">
+        Buy Miner (+1/sec) — Cost: <span id="minerCostLabel">200</span>
+      </button>
+
+      <div class="meta-upgrades">
+        <button id="buyEnergyBtn">
+          Buy Energy Tank (+10 max credits) — Cost:
+          <span id="energyCostLabel">1000</span> MineFiFi
+        </button>
+
+        <button id="buyRechargeBtn">
+          Recharge Booster (Level 0/3) — Cost:
+          <span id="rechargeCostLabel">1500</span> MineFiFi
+        </button>
+      </div>
+    </section>
+
+    <section class="balances">
+      <h2>Balances</h2>
+      <div class="balances-head">
+        <span>Token</span>
+        <span>Balance</span>
+        <span>Miners</span>
+      </div>
+      <ul id="balancesList"></ul>
+      <small class="hint">
+        Locked tokens are dimmed. Unlock by minting enough of the previous tier.
+      </small>
+    </section>
+
+    <section class="swap">
+      <h2>Swap</h2>
+      <small id="priceStatus" class="hint">Live prices: fetching…</small>
+
+      <div class="swap-row">
+        <label>From</label>
+        <select id="swapFrom"></select>
+        <input
+          id="swapAmount"
+          type="number"
+          min="0"
+          step="1"
+          placeholder="Amount"
+        />
+      </div>
+
+      <div class="swap-row">
+        <label>To</label>
+        <select id="swapTo"></select>
+        <button id="doSwapBtn">Swap</button>
+      </div>
+
+      <div class="swap-note" id="swapNote">Rate + 5% fee applies.</div>
+    </section>
+
+    <section id="devPanel" class="devtools">
+      <h2>Dev Tools</h2>
+      <button id="giveMineBtn">+1000 MineFiFi</button>
+      <button id="unlockAllBtn">Unlock All Tokens</button>
+      <button id="giveAllBtn">+500 to All Balances</button>
+      <small class="hint">For testing only — not shown in production.</small>
+    </section>
+  </main>
+
+  <section class="settings">
+    <h2>Settings</h2>
+    <button id="resetBtn" class="danger">Reset Progress</button>
+    <small class="hint">
+      This clears local progress stored on this device only.
+    </small>
+  </section>
+
+</body>
+</html>
